@@ -50,8 +50,6 @@ The `<port#>` should be replaced with one of `localhost:60953,localhost:60969,lo
 
 ## [Execute a transaction](https://developers.diem.com/docs/tutorials/tutorial-my-first-transaction)
 
-After building Diem env, we then build Diem CLI client and connect the client to a validator node to the testnet by running `./scripts/cli/start_cli_testnet.sh`.
-
 
 ---
 ## Todos
