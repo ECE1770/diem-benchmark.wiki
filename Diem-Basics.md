@@ -157,7 +157,7 @@ Check the state of account of index n by cmd `query account_state n`.
 
 
 ## Save wallet
-In Diem cli via cmd 'account save <filename>'. For example 'account save <./account_pool>'
+In Diem cli via cmd 'account write <filename>'. For example 'account write <./account_pool>'
 
 ## Recover wallet
 In Diem cli via cmd 'account recover <filename>'. For example 'account recover <./account_pool>'
