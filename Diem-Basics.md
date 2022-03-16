@@ -1,10 +1,10 @@
-## Set up diem env on local machine
+## Set up Diem env on local machine
 
 Using Diem Core source code
-Download and clone the Diem Core repository from GitHub and prepare your developer environment by running the following commands:
+Download and clone the Diem Core repository from GitHub (or our fork repo for experiments) and prepare your developer environment by running the following commands:
 
 ```
-git clone https://github.com/diem/diem.git
+git clone https://github.com/diem/diem.git (git clone https://github.com/ECE1770/diem-benchmark.git)
 cd diem
 ./scripts/dev_setup.sh
 source ~/.cargo/env
@@ -14,7 +14,7 @@ Checkout the branch for testnet using `git checkout origin/testnet`.
 
 Don't forget to run `cargo build` to build the project.
 
-## Try running multiple validator nodes and start clients to connect with them
+## Run multiple validator nodes and start clients to connect with them
 
 1. To run multiple (e.g., 4) validator nodes, under `diem/` run 
 
@@ -48,8 +48,9 @@ The `<port#>` should be replaced with one of `localhost:60953,localhost:60969,lo
 
 ---
 
-## Get familiar with how to [execute a transaction](https://developers.diem.com/docs/tutorials/tutorial-my-first-transaction)
+## [Execute a transaction](https://developers.diem.com/docs/tutorials/tutorial-my-first-transaction)
 
+After building Diem env, we then build Diem CLI client and connect the client to a validator node to the testnet by running `./scripts/cli/start_cli_testnet.sh`.
 
 
 ---
