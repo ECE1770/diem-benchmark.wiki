@@ -20,7 +20,7 @@ Don't forget to run `cargo build` to build the project.
 
 For examples, to run 4 validator nodes, under `diem/` run 
 
-`cargo run -p diem-swarm -- -n 4 --diem-node ./target/debug/diem-node`.
+`cargo run -p diem-swarm -- -n 4 -c <persistent path (has to be a absolute)> --diem-node ./target/debug/diem-node`.
 
 You'll get output including information required for starting the Diem CLI tool like the followings:
 
