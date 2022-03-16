@@ -50,7 +50,106 @@ The `<port#>` should be replaced with one of `localhost:60953,localhost:60969,lo
 
 ## [Execute a transaction](https://developers.diem.com/docs/tutorials/tutorial-my-first-transaction)
 
+Once the client connects to a node on the testnet, you will see the following output. 
 
+```
+usage: <command> <args>
+
+Use the following commands:
+
+account | a
+    Account operations
+query | q
+    Query operations
+transfer | transferb | t | tb
+    <sender_account_address>|<sender_account_ref_id> <receiver_account_address>|<receiver_account_ref_id> <number_of_coins> <currency_code> [gas_unit_price_in_micro_diems (default=0)] [max_gas_amount_in_micro_diems (default 400_000)] Suffix 'b' is for blocking.
+    Transfer coins from one account to another.
+info | i
+    Print cli config and client internal information
+help | h
+    Prints this help
+quit | q!
+    Exit this client
+
+
+Please, input commands:
+
+diem%
+```
+
+1. Create accounts for two users
+
+```
+diem% account c
+>> Creating/retrieving next local account from wallet
+Created/retrieved local account #0 address e03c591067c4a3c446217649afde6375
+...
+diem% account c
+>> Creating/retrieving next local account from wallet
+Created/retrieved local account #1 address 55532db137db047e03ee8ac4be6eb610
+```
+
+> 0 or 1 is the index for each account (Alice and Bob).
+> The hex string is the address of each account.
+> 
+> Note that the index is just a way to refer to a certain account, while it's meaningless to the blockchain. An account will be created on the blockchain only when fake Diem Coins are added to Alice’s account or transferred to Alice’s account via a transfer from another user. 
+
+Check accounts that have been created by cmd `account list`.
+
+2. Add fake Diem coins to these two accounts
+
+Mint fake Diem coins (e.g., 110) and add them to Alice's account:
+
+```
+diem% account mint 0 110 XUS
+```
+
+> 0 is the index of Alice’s account.
+> 110 is the amount of fake Diem Coins to be added to Alice’s account.
+> XUS is the currency code for the fake Diem Coins
+
+Then similarly, mint fake Diem coins (e.g., 52) and add them to Bob's account:
+
+```
+diem% account mint 1 52 XUS
+```
+
+Check the balance in account of index n by cmd `query balance n`.
+
+3. Submit a transaction
+
+Check the sequence number of account of index n by cmd `query sequence n` or you can also see the information by `account list`.
+
+Since no transactions from either Alice’s or Bob’s account has been executed so far, you'll find that the sequence numbers for both Alice’s and Bob’s accounts are 0.
+
+Try submitting a transaction to transfer 10 Diem Coins from Alice’s account to Bob’s account by running
+
+```
+diem% transfer 0 1 10 XUS
+```
+
+> 0 is the index of Alice’s account.
+> 1 is the index of Bob’s account.
+> 10 is the number of fake Diem Coins to transfer from Alice’s account to Bob’s account.
+
+You'll get output on success:
+```
+>> Transferring
+Transaction submitted to validator
+To query for transaction status, run: query txn_acc_seq 0 0 <fetch_events=true|false>
+```
+
+Then you can retrieve the information about the submitted transaction by cmd like `query txn_acc_seq 0 0 true`.
+
+> The 1st 0 is the index of the sender account, i.e., Alice's account here.
+>
+> The 2nd 0 is the sequence number of the account.
+
+After the transfer, you can observe that the sequence number of the sender (Alice's) account has changed from 0 to 1, which indicates that one transaction has been sent from Alice’s account so far. The sequence number for Bob’s account (index 1) is still 0, which indicates that no transaction has been sent from Bob’s account so far. Every time a transaction is sent from an account, the sequence number is incremented by 1.
+
+Check the balance in account of index n by cmd `query balance n`.
+
+Check the state of account of index n by cmd `query account_state n`.
 ---
 ## Todos
 
