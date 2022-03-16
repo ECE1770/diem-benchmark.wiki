@@ -16,7 +16,9 @@ Don't forget to run `cargo build` to build the project.
 
 ## Run multiple validator nodes and start clients to connect with them
 
-1. To run multiple (e.g., 4) validator nodes, under `diem/` run 
+### 1. Create multiple validator nodes
+
+For examples, to run 4 validator nodes, under `diem/` run 
 
 `cargo run -p diem-swarm -- -n 4 --diem-node ./target/debug/diem-node`.
 
@@ -40,7 +42,9 @@ To run health check:
 
 > `--chain-id` - uniquely distinguishes this chain from other chains.
 
-2. To run a client connecting with one of the created validator nodes, use the output from above to start a diem-client in another terminal:
+### 2. Start a client and connect it a validator node
+
+To run a client connecting with one of the created validator nodes, use the output from above to start a diem-client in another terminal:
 
 `cargo run -p cli -- -u http://localhost:<port#> -m "/var/folders/5h/ssgynpwx7818hzb95pw0symm0000gn/T/a9c25ef6a3e0ecc8ce3d75f7e713817b/mint.key" --waypoint 0:6e373d1a38ae54c98fe28404839ef32a7d6c5b29c743c032f550d5619c11f5c5 --chain-id 4`
 
@@ -48,7 +52,7 @@ The `<port#>` should be replaced with one of `localhost:60953,localhost:60969,lo
 
 ---
 
-## [Execute a transaction](https://developers.diem.com/docs/tutorials/tutorial-my-first-transaction)
+## Execute a transaction
 
 Once the client connects to a node on the testnet, you will see the following output. 
 
@@ -77,7 +81,7 @@ Please, input commands:
 diem%
 ```
 
-1. Create accounts for two users
+### 1. Create accounts for two users
 
 ```
 diem% account c
@@ -96,7 +100,7 @@ Created/retrieved local account #1 address 55532db137db047e03ee8ac4be6eb610
 
 Check accounts that have been created by cmd `account list`.
 
-2. Add fake Diem coins to these two accounts
+### 2. Add fake Diem coins to these two accounts
 
 Mint fake Diem coins (e.g., 110) and add them to Alice's account:
 
@@ -116,7 +120,7 @@ diem% account mint 1 52 XUS
 
 Check the balance in account of index n by cmd `query balance n`.
 
-3. Submit a transaction
+### 3. Submit a transaction
 
 Check the sequence number of account of index n by cmd `query sequence n` or you can also see the information by `account list`.
 
@@ -150,6 +154,7 @@ After the transfer, you can observe that the sequence number of the sender (Alic
 Check the balance in account of index n by cmd `query balance n`.
 
 Check the state of account of index n by cmd `query account_state n`.
+
 ---
 ## Todos
 
